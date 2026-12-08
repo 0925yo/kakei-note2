@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244b3d">
+<title>Kakei NOTE</title>
+<style>
+:root {
+  --green:#244b3d;
+  --light:#edf4ef;
+  --text:#26352e;
+  --muted:#7c8981;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#f4f6f3;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:24px 20px 28px;
+  border-radius:0 0 24px 24px;
+}
+header small {opacity:.8}
+header h1 {margin:5px 0;font-size:25px}
+main {padding:18px 16px 100px;max-width:600px;margin:auto}
+.card {
+  background:white;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 3px 12px #00000008;
+}
+.label {font-size:13px;color:var(--muted)}
+.balance {font-size:32px;font-weight:750;margin:7px 0}
+.green {color:#31815c}
+.red {color:#d45c53}
+.summary {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary strong {display:block;font-size:20px;margin-top:7px}
+h2 {font-size:17px;margin:0 0 15px}
+button {
+  border:0;border-radius:12px;padding:13px;
+  background:var(--green);color:white;
+  font-size:15px;font-weight:650;cursor:pointer;
+}
+button.secondary {background:var(--light);color:var(--green)}
+button.full {width:100%}
+input,select {
+  width:100%;padding:13px;border:1px solid #dce4dd;
+  border-radius:11px;background:white;font-size:16px;
+  margin:6px 0 13px;
+}
+label {font-size:13px;color:var(--muted)}
+.tabs {
+  position:fixed;bottom:0;left:0;right:0;
+  background:white;border-top:1px solid #e6ebe7;
+  display:flex;justify-content:space-around;padding:12px 4px;
+}
+.tabs button {background:white;color:#66736b;font-size:12px;padding:8px}
+.tabs button.active {color:var(--green)}
+.entry {
+  display:flex;justify-content:space-between;
+  padding:13px 0;border-bottom:1px solid #edf0ed;
+  gap:10px;
+}
+.entry:last-child {border:0}
+.entry small {display:block;color:var(--muted);margin-top:4px}
+.hidden {display:none}
+</style>
+</head>
+<body>
+<header>
+  <small>OUR FAMILY FINANCE</small>
+  <h1>Kakei NOTE</h1>
+  <div id="month"></div>
+</header>
+
+<main>
+<section id="home">
+  <div class="card">
+    <div class="label">今月の収支</div>
+    <div class="balance" id="balance">¥0</div>
+    <div class="summary">
+      <div><span class="label">収入</span><strong class="green" id="income">¥0</strong></div>
+      <div><span class="label">支出</span><strong class="red" id="expense">¥0</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>今月の支出</h2>
+    <div id="categories"></div>
+  </div>
+
+  <div class="card">
+    <h2>最近の記録</h2>
+    <div id="recent"></div>
+    <button class="secondary full" onclick="showPage('history')">すべての履歴を見る</button>
+  </div>
+  <button class="full" onclick="showPage('add')">＋ 収入・支出を登録</button>
+</section>
+
+<section id="add" class="hidden">
+  <div class="card">
+    <h2>家計簿を登録</h2>
+    <label>収支区分</label>
+    <select id="type">
+      <option value="expense">支出</option>
+      <option value="income">収入</option>
+    </select>
+    <label>金額（円）</label>
+    <input id="amount" type="number" inputmode="numeric" placeholder="例：3000">
+    <label>カテゴリー</label>
+    <select id="category">
+      <option>食費</option><option>日用品</option>
+      <option>住宅ローン</option><option>光熱費</option>
+      <option>通信費</option><option>子ども費</option>
+      <option>交通費</option><option>医療費</option>
+      <option>娯楽費</option><option>給与</option>
+      <option>その他</option>
+    </select>
+    <label>支払った人・入力者</label>
+    <select id="person">
+      <option>夫</option><option>妻</option>
+    </select>
+    <label>家計区分</label>
+    <select id="account">
+      <option>共通家計</option><option>夫の個人費</option>
+      <option>妻の個人費</option>
+    </select>
+    <label>日付</label>
+    <input id="date" type="date">
+    <label>メモ</label>
+    <input id="memo" placeholder="内容を入力">
+    <button class="full" onclick="saveEntry()">登録する</button>
+  </div>
+</section>
+
+<section id="history" class="hidden">
+  <div class="card">
+    <h2>家計簿の履歴</h2>
+    <div id="allEntries"></div>
+  </div>
+</section>
+
+<section id="analysis" class="hidden">
+  <div class="card">
+    <h2>家計の分析</h2>
+    <div id="analysisContent"></div>
+  </div>
+</section>
+</main>
+
+<nav class="tabs">
+  <button class="active" onclick="showPage('home',this)">⌂<br>ホーム</button>
+  <button onclick="showPage('add',this)">＋<br>入力</button>
+  <button onclick="showPage('history',this)">▤<br>履歴</button>
+  <button onclick="showPage('analysis',this)">▥<br>分析</button>
+</nav>
+
+<script>
+const KEY="kakei_note_entries_v1";
+let entries=[];
+try { entries=JSON.parse(localStorage.getItem(KEY)||"[]"); }
+catch(e) { entries=[]; }
+
+const yen=n=>"¥"+Number(n).toLocaleString("ja-JP");
+const today=new Date();
+document.getElementById("month").textContent=
+ today.getFullYear()+"年"+(today.getMonth()+1)+"月";
+
+document.getElementById("date").value=
+ today.toISOString().slice(0,10);
+
+function save() {
+ localStorage.setItem(KEY,JSON.stringify(entries));
+}
+
+function showPage(page,button) {
+ ["home","add","history","analysis"].forEach(id=>{
+  document.getElementById(id).classList.toggle("hidden",id!==page);
+ });
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+ if(page==="home") render();
+ if(page==="history") renderHistory();
+ if(page==="analysis") renderAnalysis();
+ window.scrollTo(0,0);
+}
+
+function saveEntry() {
+ const amount=Number(document.getElementById("amount").value);
+ if(!amount || amount<=0) {
+  alert("金額を正しく入力してください");
+  return;
+ }
+ entries.unshift({
+  id:Date.now(),
+  type:document.getElementById("type").value,
+  amount,
+  category:document.getElementById("category").value,
+  person:document.getElementById("person").value,
+  account:document.getElementById("account").value,
+  date:document.getElementById("date").value,
+  memo:document.getElementById("memo").value
+ });
+ save();
+ document.getElementById("amount").value="";
+ document.getElementById("memo").value="";
+ alert("登録しました");
+ showPage("home");
+}
+
+function currentMonth() {
+ const y=today.getFullYear(),m=String(today.getMonth()+1).padStart(2,"0");
+ return entries.filter(e=>e.date&&e.date.startsWith(y+"-"+m));
+}
+
+function render() {
+ const data=currentMonth();
+ const inc=data.filter(e=>e.type==="income").reduce((s,e)=>s+e.amount,0);
+ const exp=data.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
+ document.getElementById("income").textContent=yen(inc);
+ document.getElementById("expense").textContent=yen(exp);
+ const bal=document.getElementById("balance");
+ bal.textContent=(inc-exp>=0?"+":"")+yen(inc-exp);
+ bal.className="balance "+(inc-exp>=0?"green":"red");
+
+ const cats={};
+ data.filter(e=>e.type==="expense").forEach(e=>{
+  cats[e.category]=(cats[e.category]||0)+e.amount;
+ });
+ document.getElementById("categories").innerHTML=
+ Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+ `<div class="entry"><span>${k}</span><strong>${yen(v)}</strong></div>`
+ ).join("")||"まだ支出の記録はありません";
+
+ document.getElementById("recent").innerHTML=
+ entries.slice(0,5).map(entryHTML).join("")||"記録はありません";
+}
+
+function entryHTML(e) {
+ return `<div class="entry">
+ <div>${e.category}<small>${e.date}・${e.person}・${e.account}${e.memo?"・"+e.memo:""}</small></div>
+ <strong class="${e.type==="income"?"green":"red"}">${e.type==="income"?"+":"-"}${yen(e.amount)}</strong>
+ </div>`;
+}
+
+function renderHistory() {
+ document.getElementById("allEntries").innerHTML=
+ entries.map(e=>entryHTML(e)).join("")||"まだ記録はありません";
+}
+
+function renderAnalysis() {
+ const data=currentMonth();
+ const people=["夫","妻"];
+ document.getElementById("analysisContent").innerHTML=
+ people.map(p=>{
+  const sum=data.filter(e=>e.type==="expense"&&e.person===p)
+   .reduce((s,e)=>s+e.amount,0);
+  return `<div class="entry"><span>${p}の入力した支出</span><strong>${yen(sum)}</strong></div>`;
+ }).join("")+
+ `<p class="label">共通家計・個人費の区分は履歴で確認できます。</p>`;
+}
+
+render();
+</script>
+</body>
+</html>
