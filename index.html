@@ -1,102 +1,349 @@
 
-color:white}.secondary{background:#edf2ee;color:var(--green)}.danger{background:#fff0f0;color:var(--red)}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#244b3d">
+<meta name="description" content="毎日の暮らしとお金を、すっきり管理。">
+<title>Kakei NOTE</title>
+
+<style>
+:root {
+  --green:#244b3d;
+  --green2:#376b55;
+  --light:#edf3ef;
+  --bg:#f5f7f5;
+  --white:#fff;
+  --text:#26352d;
+  --muted:#829087;
+  --line:#e5ebe6;
+  --red:#c65353;
+  --shadow:0 3px 12px rgba(30,65,45,.06);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  font-size:14px;
+  padding-bottom:100px;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:25px 20px 22px;
+  padding-top:calc(25px + env(safe-area-inset-top));
+}
+header h1{font-size:23px;margin:0 0 5px;letter-spacing:.5px}
+header p{font-size:12px;margin:0;opacity:.8}
+main{max-width:650px;margin:auto;padding:16px}
+h2{font-size:20px;margin:8px 0 16px}
+h3{font-size:15px;margin:0 0 14px}
+.card{
+  background:white;
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  margin:13px 0 6px;
+  color:#59685f;
+}
+input,select,textarea{
+  width:100%;
+  min-height:44px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#fff;
+  padding:10px 12px;
+  font-size:15px;
+  color:var(--text);
+  font-family:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #b5d0bd;
+  border-color:var(--green2);
+}
+button{
+  border:0;
+  border-radius:9px;
+  min-height:40px;
+  padding:9px 13px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:inherit;
+}
+.primary{background:var(--green);color:white}
+.secondary{background:#edf2ee;color:var(--green)}
+.danger{background:#fff0f0;color:var(--red)}
 button:disabled{opacity:.5}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .actions button{flex:1}
-.muted{color:var(--muted);font-size:12px}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
 .amount{font-weight:700;font-variant-numeric:tabular-nums}
-.income{color:#287b55}.expense{color:var(--red)}
+.income{color:#287b55}
+.expense{color:var(--red)}
 .record{padding:12px 0;border-bottom:1px solid var(--line)}
 .record:last-child{border-bottom:0}
 .record-top{display:flex;justify-content:space-between;gap:10px}
 .record small{color:var(--muted)}
-.pill{display:inline-block;background:#edf3ef;color:var(--green);border-radius:20px;padding:3px 8px;font-size:11px}
+.pill{
+  display:inline-block;
+  background:#edf3ef;
+  color:var(--green);
+  border-radius:20px;
+  padding:3px 8px;
+  font-size:11px;
+}
 .empty{text-align:center;color:var(--muted);padding:25px 5px;font-size:13px}
 .hidden{display:none!important}
 hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-.notice{background:#fff8e8;border-radius:10px;padding:11px;font-size:12px;line-height:1.6;margin-bottom:12px}
-.account-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
-.modal.show{display:flex}.modal-box{background:white;border-radius:14px;padding:20px;width:100%;max-width:400px}
+.notice{
+  background:#fff8e8;
+  border-radius:10px;
+  padding:11px;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:12px;
+}
+.account-row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.metric{
+  background:#f2f6f3;
+  border-radius:11px;
+  padding:13px 10px;
+  min-width:0;
+}
+.metric small{display:block;color:var(--muted);font-size:11px}
+.metric strong{
+  display:block;
+  font-size:17px;
+  margin-top:6px;
+  overflow-wrap:anywhere;
+}
+.page{display:none}
+.page.active{display:block}
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-around;
+  background:white;
+  border-top:1px solid var(--line);
+  padding:7px 2px calc(7px + env(safe-area-inset-bottom));
+  z-index:10;
+}
+nav button{
+  background:transparent;
+  color:#849087;
+  flex:1;
+  min-width:0;
+  padding:5px 1px;
+  font-size:10px;
+  border-radius:8px;
+}
+nav button span{display:block;font-size:19px;margin-bottom:2px}
+nav button.active{color:var(--green);background:var(--light)}
+.modal{
+  position:fixed;
+  inset:0;
+  background:#0008;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:20;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:white;
+  border-radius:14px;
+  padding:20px;
+  width:100%;
+  max-width:400px;
+}
+.modal-box p{line-height:1.7}
+@media(min-width:600px){
+  main{padding:22px}
+}
 </style>
 </head>
+
 <body>
-<header><h1>Kakei NOTE</h1><p>毎日の暮らしとお金を、すっきり管理。</p></header>
+<header>
+<h1>Kakei NOTE</h1>
+<p>毎日の暮らしとお金を、すっきり管理。</p>
+</header>
+
 <main>
+
 <section id="home" class="page active">
 <h2>ホーム</h2>
 <div class="card">
-<label>表示する月</label><input type="month" id="homeMonth">
+<label>表示する月</label>
+<input type="month" id="homeMonth">
 <div class="grid" style="margin-top:12px">
 <div class="metric"><small>収入</small><strong id="homeIncome">¥0</strong></div>
 <div class="metric"><small>支出</small><strong id="homeExpense">¥0</strong></div>
 <div class="metric"><small>収支</small><strong id="homeNet">¥0</strong></div>
 <div class="metric"><small>口座残高合計</small><strong id="homeAssets">¥0</strong></div>
-</div></div>
-<div class="card"><h3>口座残高</h3><div id="homeAccounts"></div><p class="muted">残高は初期残高と登録済みの収入・支出・振替から自動計算します。</p></div>
-<div class="card"><h3>最近の記録</h3><div id="recent"></div></div>
+</div>
+</div>
+<div class="card">
+<h3>口座残高</h3>
+<div id="homeAccounts"></div>
+<p class="muted">初期残高と登録済みの収入・支出・振替から自動計算します。</p>
+</div>
+<div class="card">
+<h3>最近の記録</h3>
+<div id="recent"></div>
+</div>
 </section>
 
 <section id="entry" class="page">
 <h2 id="entryTitle">収入・支出を登録</h2>
 <div class="card">
 <input type="hidden" id="editId">
-<label>種類</label><select id="kind"><option value="expense">支出</option><option value="income">収入</option></select>
-<label>日付</label><input type="date" id="date">
-<label>金額（円）</label><input type="number" id="amount" min="1" step="1" placeholder="例：3500">
-<label>カテゴリー</label><select id="category"></select>
-<label>支払・入金口座</label><select id="account"></select>
-<label>誰の支出・収入？</label><select id="person"><option>夫</option><option>妻</option><option>家族</option></select>
-<label>家計区分</label><select id="household"><option>共通家計</option><option>夫の個人費</option><option>妻の個人費</option></select>
-<label>メモ</label><textarea id="memo" placeholder="お店・用途など"></textarea>
-<div class="actions"><button class="primary" id="saveEntry">保存する</button><button class="secondary" id="cancelEdit">入力をクリア</button></div>
+<label>種類</label>
+<select id="kind">
+<option value="expense">支出</option>
+<option value="income">収入</option>
+</select>
+<label>日付</label>
+<input type="date" id="date">
+<label>金額（円）</label>
+<input type="number" id="amount" min="1" step="1" placeholder="例：3500">
+<label>カテゴリー</label>
+<select id="category"></select>
+<label>支払・入金口座</label>
+<select id="account"></select>
+<label>誰の支出・収入？</label>
+<select id="person">
+<option>夫</option><option>妻</option><option>家族</option>
+</select>
+<label>家計区分</label>
+<select id="household">
+<option>共通家計</option>
+<option>夫の個人費</option>
+<option>妻の個人費</option>
+</select>
+<label>メモ</label>
+<textarea id="memo" placeholder="お店・用途など"></textarea>
+<div class="actions">
+<button class="primary" id="saveEntry">保存する</button>
+<button class="secondary" id="cancelEdit">入力をクリア</button>
 </div>
-<div class="card"><h3>レシート読み取り（端末内OCR）</h3>
-<p class="muted">写真を選択して文字を読み取ります。読み取り結果は自動保存されません。金額・日付などを確認して上の入力欄に反映してください。</p>
+</div>
+
+<div class="card">
+<h3>レシート読み取り（OCR）</h3>
+<p class="muted">写真を選択して文字を読み取ります。読み取り結果は確認してから入力欄に反映してください。</p>
 <input type="file" id="receipt" accept="image/*" capture="environment">
 <img id="receiptPreview" class="hidden" style="width:100%;max-height:240px;object-fit:contain;margin-top:10px;border-radius:8px">
-<div class="actions"><button class="secondary" id="runOCR">OCRで読み取る</button></div>
+<div class="actions">
+<button class="secondary" id="runOCR">OCRで読み取る</button>
+</div>
 <p id="ocrStatus" class="muted"></p>
-<label>読み取りテキスト</label><textarea id="ocrText" placeholder="読み取った文字がここに表示されます"></textarea>
-<div class="actions"><button class="secondary" id="applyOCR">金額・日付を入力欄に反映</button></div>
+<label>読み取りテキスト</label>
+<textarea id="ocrText" placeholder="読み取った文字が表示されます"></textarea>
+<div class="actions">
+<button class="secondary" id="applyOCR">金額・日付を入力欄に反映</button>
+</div>
 </div>
 </section>
 
 <section id="history" class="page">
 <h2>記録・編集</h2>
-<div class="card"><label>対象月</label><input type="month" id="historyMonth"><div id="historyList"></div></div>
+<div class="card">
+<label>対象月</label>
+<input type="month" id="historyMonth">
+<div id="historyList"></div>
+</div>
 </section>
 
 <section id="analysis" class="page">
 <h2>月別集計</h2>
-<div class="card"><label>対象月</label><input type="month" id="analysisMonth">
+<div class="card">
+<label>対象月</label>
+<input type="month" id="analysisMonth">
 <div class="grid">
 <div class="metric"><small>収入合計</small><strong id="analysisIncome">¥0</strong></div>
 <div class="metric"><small>支出合計</small><strong id="analysisExpense">¥0</strong></div>
-</div><hr><h3>カテゴリー別支出</h3><div id="categoryBreakdown"></div></div>
+</div>
+<hr>
+<h3>カテゴリー別支出</h3>
+<div id="categoryBreakdown"></div>
+</div>
 </section>
 
 <section id="accounts" class="page">
 <h2>口座管理</h2>
-<div class="card"><p class="muted">各口座の初期残高を設定してください。ここで設定する金額は、アプリで管理を始める時点の残高です。</p><div id="accountSettings"></div><div class="actions"><button class="primary" id="saveBalances">初期残高を保存</button></div></div>
-<div class="card"><h3>口座間の振替</h3>
-<label>振替日</label><input type="date" id="transferDate">
-<label>振替元</label><select id="fromAccount"></select>
-<label>振替先</label><select id="toAccount"></select>
-<label>金額（円）</label><input type="number" id="transferAmount" min="1" placeholder="例：50000">
-<label>メモ</label><input id="transferMemo" placeholder="例：生活費の移動">
+<div class="card">
+<p class="muted">各口座の管理開始時点の初期残高を設定してください。</p>
+<div id="accountSettings"></div>
+<div class="actions">
+<button class="primary" id="saveBalances">初期残高を保存</button>
+</div>
+</div>
+<div class="card">
+<h3>口座間の振替</h3>
+<label>振替日</label>
+<input type="date" id="transferDate">
+<label>振替元</label>
+<select id="fromAccount"></select>
+<label>振替先</label>
+<select id="toAccount"></select>
+<label>金額（円）</label>
+<input type="number" id="transferAmount" min="1" placeholder="例：50000">
+<label>メモ</label>
+<input id="transferMemo" placeholder="例：生活費の移動">
 <button class="primary" id="saveTransfer" style="width:100%;margin-top:14px">振替を登録</button>
 </div>
-<div class="card"><h3>振替履歴</h3><div id="transferList"></div></div>
+<div class="card">
+<h3>振替履歴</h3>
+<div id="transferList"></div>
+</div>
 </section>
 
 <section id="backup" class="page">
 <h2>バックアップ・復元</h2>
-<div class="notice">機種変更・Safariのデータ消去・故障に備えて、定期的にバックアップを保存してください。バックアップファイルは自分で安全な場所に保管してください。</div>
-<div class="card"><h3>バックアップ</h3><p class="muted">口座設定・初期残高・収支記録・振替記録をJSONファイルに保存します。</p><button class="primary" id="exportData" style="width:100%">バックアップを作成</button></div>
-<div class="card"><h3>復元</h3><p class="muted">バックアップファイルを読み込みます。現在のデータは読み込んだ内容に置き換わります。</p><input type="file" id="importFile" accept=".json,application/json"><button class="danger" id="importData" style="width:100%;margin-top:12px">バックアップから復元</button></div>
-<div class="card"><h3>データについて</h3><p class="muted">このアプリのデータはこの端末のブラウザ内に保存されます。Safariの履歴・Webサイトデータを消去すると、データが消える場合があります。必ずバックアップを保管してください。</p></div>
+<div class="notice">機種変更やSafariのデータ消去に備えて、定期的にバックアップを保存してください。</div>
+<div class="card">
+<h3>バックアップ</h3>
+<p class="muted">口座設定・初期残高・収支記録・振替記録をJSONファイルに保存します。</p>
+<button class="primary" id="exportData" style="width:100%">バックアップを作成</button>
+</div>
+<div class="card">
+<h3>復元</h3>
+<p class="muted">選択したバックアップの内容で現在のデータを置き換えます。</p>
+<input type="file" id="importFile" accept=".json,application/json">
+<button class="danger" id="importData" style="width:100%;margin-top:12px">バックアップから復元</button>
+</div>
+<div class="card">
+<h3>データについて</h3>
+<p class="muted">データはこの端末のブラウザ内に保存されます。Safariの履歴・Webサイトデータを消去するとデータが消える場合があります。必ずバックアップを保管してください。</p>
+</div>
 </section>
+
 </main>
 
 <nav>
@@ -108,275 +355,550 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 <button data-page="backup"><span>⇧</span>保存</button>
 </nav>
 
-<div class="modal" id="confirmModal"><div class="modal-box">
-<h3 id="confirmTitle">確認</h3><p id="confirmMessage"></p>
-<div class="actions"><button class="secondary" id="confirmCancel">キャンセル</button><button class="danger" id="confirmOK">実行する</button></div>
-</div></div>
+<div class="modal" id="confirmModal">
+<div class="modal-box">
+<h3 id="confirmTitle">確認</h3>
+<p id="confirmMessage"></p>
+<div class="actions">
+<button class="secondary" id="confirmCancel">キャンセル</button>
+<button class="danger" id="confirmOK">実行する</button>
+</div>
+</div>
+</div>
 
 <script>
 "use strict";
+
 const STORAGE_KEY="kakei_note_complete_v1";
+
 const ACCOUNT_NAMES=["広島銀行","楽天銀行","現金","貯金・貯蓄口座"];
+
 const CATEGORIES={
- expense:["食費","日用品","住居費","水道光熱費","通信費","交通費","車関連","医療費","保育・教育","子ども用品","保険","外食・レジャー","衣服・美容","税金・社会保険","夫の個人費","妻の個人費","その他"],
- income:["給与","賞与","児童手当","給付金","臨時収入","その他"]
+expense:["食費","日用品","住居費","水道光熱費","通信費","交通費","車関連","医療費","保育・教育","子ども用品","保険","外食・レジャー","衣服・美容","税金・社会保険","夫の個人費","妻の個人費","その他"],
+income:["給与","賞与","児童手当","給付金","臨時収入","その他"]
 };
-const today=()=>new Date().toISOString().slice(0,10);
+
+const today=()=>{
+const d=new Date();
+return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+};
 const monthNow=()=>today().slice(0,7);
 const yen=n=>"¥"+Math.round(Number(n)||0).toLocaleString("ja-JP");
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-const blankData=()=>({version:1,accounts:ACCOUNT_NAMES.map(name=>({name,opening:0})),entries:[],transfers:[]});
-let data=loadData(),confirmCallback=null,ocrImage=null;
+
+const blankData=()=>({
+version:1,
+accounts:ACCOUNT_NAMES.map(name=>({name,opening:0})),
+entries:[],
+transfers:[]
+});
 
 function loadData(){
- try{
-  const raw=localStorage.getItem(STORAGE_KEY);
-  if(!raw)return blankData();
-  const d=JSON.parse(raw);
-  if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.entries)||!Array.isArray(d.transfers))return blankData();
-  ACCOUNT_NAMES.forEach(name=>{if(!d.accounts.some(a=>a.name===name))d.accounts.push({name,opening:0})});
-  return d;
- }catch(e){return blankData()}
+try{
+const raw=localStorage.getItem(STORAGE_KEY);
+if(!raw)return blankData();
+const d=JSON.parse(raw);
+if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.entries)||!Array.isArray(d.transfers))return blankData();
+ACCOUNT_NAMES.forEach(name=>{
+if(!d.accounts.some(a=>a.name===name))d.accounts.push({name,opening:0});
+});
+return d;
+}catch(e){
+alert("保存データを読み込めませんでした。バックアップを確認してください。");
+return blankData();
 }
-function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll()}
+}
+
+let data=loadData();
+let confirmCallback=null;
+let ocrImage=null;
+
+function persist(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+renderAll();
+}catch(e){
+alert("保存に失敗しました。端末の空き容量を確認してください。");
+}
+}
+
 function accountNames(){return data.accounts.map(a=>a.name)}
+
 function balance(name){
- const a=data.accounts.find(x=>x.name===name);if(!a)return 0;
- let b=Number(a.opening)||0;
- data.entries.forEach(e=>{if(e.account===name)b+=(e.kind==="income"?1:-1)*Number(e.amount)});
- data.transfers.forEach(t=>{if(t.from===name)b-=Number(t.amount);if(t.to===name)b+=Number(t.amount)});
- return b;
+const a=data.accounts.find(x=>x.name===name);
+if(!a)return 0;
+let b=Number(a.opening)||0;
+data.entries.forEach(e=>{
+if(e.account===name)b+=(e.kind==="income"?1:-1)*Number(e.amount);
+});
+data.transfers.forEach(t=>{
+if(t.from===name)b-=Number(t.amount);
+if(t.to===name)b+=Number(t.amount);
+});
+return b;
 }
-function monthEntries(m){return data.entries.filter(e=>e.date&&e.date.slice(0,7)===m)}
-function sum(arr){return arr.reduce((s,x)=>s+Number(x.amount||0),0)}
+
+function monthEntries(m){
+return data.entries.filter(e=>e.date&&e.date.slice(0,7)===m);
+}
+function sum(arr){
+return arr.reduce((s,x)=>s+Number(x.amount||0),0);
+}
+
 function showPage(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- renderAll();window.scrollTo(0,0);
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+renderAll();
+window.scrollTo(0,0);
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function escapeHTML(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
 
 function fillSelects(){
- const accountOptions=accountNames().map(n=>`<option>${escapeHTML(n)}</option>`).join("");
- ["account","fromAccount","toAccount"].forEach(id=>document.getElementById(id).innerHTML=accountOptions);
- updateCategories();
+const options=accountNames().map(n=>`<option>${escapeHTML(n)}</option>`).join("");
+["account","fromAccount","toAccount"].forEach(id=>{
+document.getElementById(id).innerHTML=options;
+});
+updateCategories();
 }
+
 function updateCategories(){
- const kind=document.getElementById("kind").value;
- document.getElementById("category").innerHTML=CATEGORIES[kind].map(c=>`<option>${escapeHTML(c)}</option>`).join("");
+const kind=document.getElementById("kind").value;
+document.getElementById("category").innerHTML=
+CATEGORIES[kind].map(c=>`<option>${escapeHTML(c)}</option>`).join("");
 }
 document.getElementById("kind").addEventListener("change",updateCategories);
 
 function clearEntry(){
- document.getElementById("editId").value="";
- document.getElementById("entryTitle").textContent="収入・支出を登録";
- document.getElementById("kind").value="expense";updateCategories();
- document.getElementById("date").value=today();
- document.getElementById("amount").value="";
- document.getElementById("category").value="食費";
- document.getElementById("account").value=accountNames()[0];
- document.getElementById("person").value="夫";
- document.getElementById("household").value="共通家計";
- document.getElementById("memo").value="";
+document.getElementById("editId").value="";
+document.getElementById("entryTitle").textContent="収入・支出を登録";
+document.getElementById("kind").value="expense";
+updateCategories();
+document.getElementById("date").value=today();
+document.getElementById("amount").value="";
+document.getElementById("category").value="食費";
+document.getElementById("account").value=accountNames()[0];
+document.getElementById("person").value="夫";
+document.getElementById("household").value="共通家計";
+document.getElementById("memo").value="";
 }
+
 document.getElementById("cancelEdit").addEventListener("click",clearEntry);
 
 function saveEntry(){
- const id=document.getElementById("editId").value;
- const kind=document.getElementById("kind").value;
- const date=document.getElementById("date").value;
- const amount=Number(document.getElementById("amount").value);
- const account=document.getElementById("account").value;
- if(!date||!Number.isFinite(amount)||amount<=0){alert("日付と1円以上の金額を入力してください。");return}
- const entry={
-  id:id||uid(),kind,date,amount,
-  category:document.getElementById("category").value,
-  account,person:document.getElementById("person").value,
-  household:document.getElementById("household").value,
-  memo:document.getElementById("memo").value.trim()
- };
- if(id){const i=data.entries.findIndex(e=>e.id===id);if(i<0){alert("編集対象が見つかりません。");return}data.entries[i]=entry}
- else data.entries.push(entry);
- persist();clearEntry();alert("保存しました。");
+const id=document.getElementById("editId").value;
+const kind=document.getElementById("kind").value;
+const date=document.getElementById("date").value;
+const amount=Number(document.getElementById("amount").value);
+const account=document.getElementById("account").value;
+
+if(!date||!Number.isSafeInteger(amount)||amount<=0){
+alert("日付と1円以上の整数金額を入力してください。");
+return;
 }
+
+const entry={
+id:id||uid(),
+kind,
+date,
+amount,
+category:document.getElementById("category").value,
+account,
+person:document.getElementById("person").value,
+household:document.getElementById("household").value,
+memo:document.getElementById("memo").value.trim()
+};
+
+if(id){
+const i=data.entries.findIndex(e=>e.id===id);
+if(i<0){alert("編集対象が見つかりません。");return;}
+data.entries[i]=entry;
+}else{
+data.entries.push(entry);
+}
+
+persist();
+clearEntry();
+alert("保存しました。");
+}
+
 document.getElementById("saveEntry").addEventListener("click",saveEntry);
 
 function editEntry(id){
- const e=data.entries.find(x=>x.id===id);if(!e)return;
- showPage("entry");
- document.getElementById("editId").value=e.id;
- document.getElementById("entryTitle").textContent="記録を編集";
- document.getElementById("kind").value=e.kind;updateCategories();
- document.getElementById("date").value=e.date;
- document.getElementById("amount").value=e.amount;
- document.getElementById("category").value=e.category;
- document.getElementById("account").value=e.account;
- document.getElementById("person").value=e.person;
- document.getElementById("household").value=e.household;
- document.getElementById("memo").value=e.memo||"";
- window.scrollTo(0,0);
+const e=data.entries.find(x=>x.id===id);
+if(!e)return;
+
+showPage("entry");
+document.getElementById("editId").value=e.id;
+document.getElementById("entryTitle").textContent="記録を編集";
+document.getElementById("kind").value=e.kind;
+updateCategories();
+document.getElementById("date").value=e.date;
+document.getElementById("amount").value=e.amount;
+document.getElementById("category").value=e.category;
+document.getElementById("account").value=e.account;
+document.getElementById("person").value=e.person||"夫";
+document.getElementById("household").value=e.household||"共通家計";
+document.getElementById("memo").value=e.memo||"";
+window.scrollTo(0,0);
 }
+
 function askConfirm(title,message,callback){
- confirmCallback=callback;
- document.getElementById("confirmTitle").textContent=title;
- document.getElementById("confirmMessage").textContent=message;
- document.getElementById("confirmModal").classList.add("show");
+confirmCallback=callback;
+document.getElementById("confirmTitle").textContent=title;
+document.getElementById("confirmMessage").textContent=message;
+document.getElementById("confirmModal").classList.add("show");
 }
-function closeConfirm(){document.getElementById("confirmModal").classList.remove("show");confirmCallback=null}
+
+function closeConfirm(){
+document.getElementById("confirmModal").classList.remove("show");
+confirmCallback=null;
+}
+
 document.getElementById("confirmCancel").addEventListener("click",closeConfirm);
-document.getElementById("confirmOK").addEventListener("click",()=>{const cb=confirmCallback;closeConfirm();if(cb)cb()});
+document.getElementById("confirmOK").addEventListener("click",()=>{
+const cb=confirmCallback;
+closeConfirm();
+if(cb)cb();
+});
+
 function deleteEntry(id){
- const e=data.entries.find(x=>x.id===id);if(!e)return;
- askConfirm("記録を削除しますか？",`${e.date} ${e.category} ${yen(e.amount)} を削除します。口座残高も再計算されます。`,()=>{
-  data.entries=data.entries.filter(x=>x.id!==id);persist();
- });
+const e=data.entries.find(x=>x.id===id);
+if(!e)return;
+
+askConfirm(
+"記録を削除しますか？",
+`${e.date} ${e.category} ${yen(e.amount)} を削除します。口座残高も再計算されます。`,
+()=>{
+data.entries=data.entries.filter(x=>x.id!==id);
+persist();
 }
+);
+}
+
 function entryHTML(e){
- return `<div class="record"><div class="record-top"><div><strong>${escapeHTML(e.category)}</strong> <span class="pill">${escapeHTML(e.account)}</span><br><small>${escapeHTML(e.date)} ・${escapeHTML(e.person)} ・${escapeHTML(e.household)}</small>${e.memo?`<br><small>${escapeHTML(e.memo)}</small>`:""}</div><div style="text-align:right"><div class="amount ${e.kind}">${e.kind==="income"?"+":"−"}${yen(e.amount)}</div><div class="actions"><button class="secondary" onclick="editEntry('${e.id}')">編集</button><button class="danger" onclick="deleteEntry('${e.id}')">削除</button></div></div></div></div>`;
+return `<div class="record">
+<div class="record-top">
+<div>
+<strong>${escapeHTML(e.category)}</strong>
+<span class="pill">${escapeHTML(e.account)}</span><br>
+<small>${escapeHTML(e.date)} ・${escapeHTML(e.person||"")} ・${escapeHTML(e.household||"")}</small>
+${e.memo?`<br><small>${escapeHTML(e.memo)}</small>`:""}
+</div>
+<div style="text-align:right">
+<div class="amount ${e.kind}">${e.kind==="income"?"+":"−"}${yen(e.amount)}</div>
+<div class="actions">
+<button class="secondary" onclick="editEntry('${escapeHTML(e.id)}')">編集</button>
+<button class="danger" onclick="deleteEntry('${escapeHTML(e.id)}')">削除</button>
+</div>
+</div>
+</div>
+</div>`;
 }
+
 function renderHome(){
- const m=document.getElementById("homeMonth").value||monthNow(),es=monthEntries(m);
- const inc=sum(es.filter(e=>e.kind==="income")),out=sum(es.filter(e=>e.kind==="expense"));
- document.getElementById("homeIncome").textContent=yen(inc);
- document.getElementById("homeExpense").textContent=yen(out);
- document.getElementById("homeNet").textContent=yen(inc-out);
- document.getElementById("homeAssets").textContent=yen(data.accounts.reduce((s,a)=>s+balance(a.name),0));
- document.getElementById("homeAccounts").innerHTML=data.accounts.map(a=>`<div class="account-row"><span>${escapeHTML(a.name)}</span><strong>${yen(balance(a.name))}</strong></div>`).join("");
- const recent=[...data.entries].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
- document.getElementById("recent").innerHTML=recent.length?recent.map(e=>entryHTML(e)).join(""):'<div class="empty">まだ記録がありません。</div>';
+const m=document.getElementById("homeMonth").value||monthNow();
+const es=monthEntries(m);
+const inc=sum(es.filter(e=>e.kind==="income"));
+const out=sum(es.filter(e=>e.kind==="expense"));
+
+document.getElementById("homeIncome").textContent=yen(inc);
+document.getElementById("homeExpense").textContent=yen(out);
+document.getElementById("homeNet").textContent=yen(inc-out);
+document.getElementById("homeAssets").textContent=
+yen(data.accounts.reduce((s,a)=>s+balance(a.name),0));
+
+document.getElementById("homeAccounts").innerHTML=
+data.accounts.map(a=>`<div class="account-row"><span>${escapeHTML(a.name)}</span><strong>${yen(balance(a.name))}</strong></div>`).join("");
+
+const recent=[...data.entries].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+document.getElementById("recent").innerHTML=
+recent.length?recent.map(e=>entryHTML(e)).join(""):'<div class="empty">まだ記録がありません。</div>';
 }
+
 function renderHistory(){
- const m=document.getElementById("historyMonth").value||monthNow();
- const es=monthEntries(m).sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById("historyList").innerHTML=es.length?es.map(e=>entryHTML(e)).join(""):'<div class="empty">この月の記録はありません。</div>';
+const m=document.getElementById("historyMonth").value||monthNow();
+const es=monthEntries(m).sort((a,b)=>b.date.localeCompare(a.date));
+document.getElementById("historyList").innerHTML=
+es.length?es.map(e=>entryHTML(e)).join(""):'<div class="empty">この月の記録はありません。</div>';
 }
+
 function renderAnalysis(){
- const m=document.getElementById("analysisMonth").value||monthNow(),es=monthEntries(m);
- document.getElementById("analysisIncome").textContent=yen(sum(es.filter(e=>e.kind==="income")));
- document.getElementById("analysisExpense").textContent=yen(sum(es.filter(e=>e.kind==="expense")));
- const groups={};es.filter(e=>e.kind==="expense").forEach(e=>groups[e.category]=(groups[e.category]||0)+Number(e.amount));
- const rows=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
- document.getElementById("categoryBreakdown").innerHTML=rows.length?rows.map(([c,v])=>`<div class="account-row"><span>${escapeHTML(c)}</span><strong>${yen(v)}</strong></div>`).join(""):'<div class="empty">支出記録がありません。</div>';
+const m=document.getElementById("analysisMonth").value||monthNow();
+const es=monthEntries(m);
+document.getElementById("analysisIncome").textContent=yen(sum(es.filter(e=>e.kind==="income")));
+document.getElementById("analysisExpense").textContent=yen(sum(es.filter(e=>e.kind==="expense")));
+
+const groups={};
+es.filter(e=>e.kind==="expense").forEach(e=>{
+groups[e.category]=(groups[e.category]||0)+Number(e.amount);
+});
+
+const rows=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+document.getElementById("categoryBreakdown").innerHTML=
+rows.length?rows.map(([c,v])=>`<div class="account-row"><span>${escapeHTML(c)}</span><strong>${yen(v)}</strong></div>`).join(""):'<div class="empty">支出記録がありません。</div>';
 }
+
 function renderAccounts(){
- document.getElementById("accountSettings").innerHTML=data.accounts.map((a,i)=>`<label>${escapeHTML(a.name)}の初期残高</label><input type="number" min="0" step="1" id="opening${i}" value="${Number(a.opening)||0}">`).join("");
+document.getElementById("accountSettings").innerHTML=
+data.accounts.map((a,i)=>`
+<label>${escapeHTML(a.name)}の初期残高</label>
+<input type="number" min="0" step="1" id="opening${i}" value="${Number(a.opening)||0}">
+`).join("");
 }
+
 function renderTransfers(){
- const ts=[...data.transfers].sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById("transferList").innerHTML=ts.length?ts.map(t=>`<div class="record"><div class="record-top"><div><strong>${escapeHTML(t.from)} → ${escapeHTML(t.to)}</strong><br><small>${escapeHTML(t.date)} ${escapeHTML(t.memo||"")}</small></div><div style="text-align:right"><strong>${yen(t.amount)}</strong><br><button class="danger" style="margin-top:7px" onclick="deleteTransfer('${t.id}')">削除</button></div></div></div>`).join(""):'<div class="empty">振替履歴はありません。</div>';
+const ts=[...data.transfers].sort((a,b)=>b.date.localeCompare(a.date));
+document.getElementById("transferList").innerHTML=
+ts.length?ts.map(t=>`
+<div class="record">
+<div class="record-top">
+<div>
+<strong>${escapeHTML(t.from)} → ${escapeHTML(t.to)}</strong><br>
+<small>${escapeHTML(t.date)} ${escapeHTML(t.memo||"")}</small>
+</div>
+<div style="text-align:right">
+<strong>${yen(t.amount)}</strong><br>
+<button class="danger" style="margin-top:7px" onclick="deleteTransfer('${escapeHTML(t.id)}')">削除</button>
+</div>
+</div>
+</div>
+`).join(""):'<div class="empty">振替履歴はありません。</div>';
 }
+
 function deleteTransfer(id){
- const t=data.transfers.find(x=>x.id===id);if(!t)return;
- askConfirm("振替を削除しますか？",`${t.from}から${t.to}への${yen(t.amount)}の振替を削除します。両口座の残高を再計算します。`,()=>{
-  data.transfers=data.transfers.filter(x=>x.id!==id);persist();
- });
+const t=data.transfers.find(x=>x.id===id);
+if(!t)return;
+
+askConfirm(
+"振替を削除しますか？",
+`${t.from}から${t.to}への${yen(t.amount)}の振替を削除します。両口座の残高を再計算します。`,
+()=>{
+data.transfers=data.transfers.filter(x=>x.id!==id);
+persist();
 }
-function renderAll(){renderHome();renderHistory();renderAnalysis();renderAccounts();renderTransfers()}
-["homeMonth","historyMonth","analysisMonth"].forEach(id=>document.getElementById(id).addEventListener("change",renderAll));
+);
+}
+
+function renderAll(){
+renderHome();
+renderHistory();
+renderAnalysis();
+renderAccounts();
+renderTransfers();
+}
+
+["homeMonth","historyMonth","analysisMonth"].forEach(id=>{
+document.getElementById(id).addEventListener("change",renderAll);
+});
 
 document.getElementById("saveBalances").addEventListener("click",()=>{
- data.accounts.forEach((a,i)=>{const v=Number(document.getElementById("opening"+i).value);a.opening=Number.isFinite(v)?v:0});
- persist();alert("初期残高を保存しました。");
+data.accounts.forEach((a,i)=>{
+const v=Number(document.getElementById("opening"+i).value);
+if(Number.isSafeInteger(v)&&v>=0)a.opening=v;
 });
+persist();
+alert("初期残高を保存しました。");
+});
+
 document.getElementById("saveTransfer").addEventListener("click",()=>{
- const date=document.getElementById("transferDate").value,from=document.getElementById("fromAccount").value,to=document.getElementById("toAccount").value,amount=Number(document.getElementById("transferAmount").value);
- if(!date||!Number.isFinite(amount)||amount<=0){alert("振替日と1円以上の金額を入力してください。");return}
- if(from===to){alert("振替元と振替先を別の口座にしてください。");return}
- if(balance(from)<amount&&!confirm("振替元の現在残高が振替金額より少なくなります。このまま登録しますか？"))return;
- data.transfers.push({id:uid(),date,from,to,amount,memo:document.getElementById("transferMemo").value.trim()});
- document.getElementById("transferAmount").value="";document.getElementById("transferMemo").value="";
- persist();alert("振替を登録しました。");
+const date=document.getElementById("transferDate").value;
+const from=document.getElementById("fromAccount").value;
+const to=document.getElementById("toAccount").value;
+const amount=Number(document.getElementById("transferAmount").value);
+
+if(!date||!Number.isSafeInteger(amount)||amount<=0){
+alert("振替日と1円以上の整数金額を入力してください。");
+return;
+}
+if(from===to){
+alert("振替元と振替先を別の口座にしてください。");
+return;
+}
+if(balance(from)<amount&&!confirm("振替元の現在残高が振替金額より少なくなります。このまま登録しますか？"))return;
+
+data.transfers.push({
+id:uid(),date,from,to,amount,
+memo:document.getElementById("transferMemo").value.trim()
 });
 
-function escapeHTML(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+document.getElementById("transferAmount").value="";
+document.getElementById("transferMemo").value="";
+persist();
+alert("振替を登録しました。");
+});
+
 function exportBackup(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="kakei-note-backup-"+today()+".json";a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="kakei-note-backup-"+today()+".json";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
 document.getElementById("exportData").addEventListener("click",exportBackup);
+
 document.getElementById("importData").addEventListener("click",()=>{
- const f=document.getElementById("importFile").files[0];
- if(!f){alert("先にバックアップファイルを選択してください。");return}
- askConfirm("バックアップを復元しますか？","現在のアプリ内データは、選択したバックアップの内容に置き換わります。事前に現在のデータもバックアップしてください。",()=>{
-  const reader=new FileReader();
-  reader.onload=()=>{
-   try{
-    const d=JSON.parse(reader.result);
-    if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.entries)||!Array.isArray(d.transfers))throw new Error("形式が違います");
-    if(!d.accounts.every(a=>typeof a.name==="string"&&Number.isFinite(Number(a.opening)))||
-       !d.entries.every(e=>e.id&&e.date&&Number(e.amount)>0&&["income","expense"].includes(e.kind))||
-       !d.transfers.every(t=>t.id&&t.date&&Number(t.amount)>0&&t.from&&t.to))throw new Error("データに不備があります");
-    data=d;ACCOUNT_NAMES.forEach(name=>{if(!data.accounts.some(a=>a.name===name))data.accounts.push({name,opening:0})});
-    persist();fillSelects();alert("バックアップを復元しました。");
-   }catch(err){alert("復元できませんでした。正しいKakei NOTEのバックアップファイルか確認してください。")}
-  };
-  reader.readAsText(f);
- });
-});
-
-// Receipt preview and on-device OCR using Tesseract.js.
-document.getElementById("receipt").addEventListener("change",e=>{
- const file=e.target.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){alert("画像ファイルを選択してください。");return}
- ocrImage=file;
- const url=URL.createObjectURL(file),img=document.getElementById("receiptPreview");
- img.src=url;img.classList.remove("hidden");
- document.getElementById("ocrStatus").textContent="写真を選択しました。OCRで読み取れます。";
-});
-async function loadTesseract(){
- if(window.Tesseract)return window.Tesseract;
- await new Promise((resolve,reject)=>{
-  const s=document.createElement("script");
-  s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-  s.onload=resolve;s.onerror=()=>reject(new Error("OCRエンジンを読み込めませんでした。通信環境を確認してください。"));
-  document.head.appendChild(s);
- });
- return window.Tesseract;
+const f=document.getElementById("importFile").files[0];
+if(!f){
+alert("先にバックアップファイルを選択してください。");
+return;
 }
-document.getElementById("runOCR").addEventListener("click",async()=>{
- if(!ocrImage){alert("先にレシート写真を選択してください。");return}
- const status=document.getElementById("ocrStatus"),btn=document.getElementById("runOCR");
- btn.disabled=true;status.textContent="OCRエンジンを読み込んでいます。初回は時間がかかります。";
- try{
-  const T=await loadTesseract();
-  status.textContent="日本語・数字を読み取っています。しばらくお待ちください。";
-  const worker=await T.createWorker("jpn+eng",1,{logger:m=>{if(m.status)status.textContent=m.status+(m.progress!=null?" "+Math.round(m.progress*100)+"%":"")}});
-  const result=await worker.recognize(ocrImage);
-  document.getElementById("ocrText").value=result.data.text||"";
-  await worker.terminate();
-  status.textContent="読み取り完了。文字と金額を確認してください。";
- }catch(err){status.textContent="読み取りに失敗しました："+err.message;alert("OCRを実行できませんでした。通信環境を確認するか、手入力してください。")}
- finally{btn.disabled=false}
-});
-document.getElementById("applyOCR").addEventListener("click",()=>{
- const text=document.getElementById("ocrText").value;
- if(!text.trim()){alert("先にOCRを実行してください。");return}
- // Amount heuristic: choose the largest plausible yen amount.
- const amounts=[...text.matchAll(/(?:¥|￥)?\s*([0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]{2,7})\s*円?/g)]
-  .map(m=>Number(m[1].replace(/[,，]/g,""))).filter(n=>n>0&&n<100000000);
- if(amounts.length)document.getElementById("amount").value=Math.max(...amounts);
- const dateMatch=text.match(/(20\d{2})[年\/.\-]\s*(\d{1,2})[月\/.\-]\s*(\d{1,2})/);
- if(dateMatch){
-  const d=new Date(Number(dateMatch[1]),Number(dateMatch[2])-1,Number(dateMatch[3]));
-  if(!isNaN(d))document.getElementById("date").value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
- }
- if(!amounts.length&&!dateMatch){alert("金額や日付を特定できませんでした。手入力してください。");return}
- alert("読み取り候補を入力欄に反映しました。必ずレシートと照らし合わせて修正してください。");
- showPage("entry");
+
+askConfirm(
+"バックアップを復元しますか？",
+"現在のアプリ内データは選択したバックアップに置き換わります。事前に現在のデータもバックアップしてください。",
+()=>{
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const d=JSON.parse(reader.result);
+
+if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.entries)||!Array.isArray(d.transfers))throw new Error("形式が違います");
+
+if(
+!d.accounts.every(a=>typeof a.name==="string"&&Number.isFinite(Number(a.opening)))||
+!d.entries.every(e=>e.id&&e.date&&Number(e.amount)>0&&["income","expense"].includes(e.kind))||
+!d.transfers.every(t=>t.id&&t.date&&Number(t.amount)>0&&t.from&&t.to)
+)throw new Error("データに不備があります");
+
+d.accounts=Array.isArray(d.accounts)?d.accounts:[];
+ACCOUNT_NAMES.forEach(name=>{
+if(!d.accounts.some(a=>a.name===name))d.accounts.push({name,opening:0});
 });
 
-// Initial setup
+data=d;
+persist();
+fillSelects();
+alert("バックアップを復元しました。");
+
+}catch(err){
+alert("復元できませんでした。正しいKakei NOTEのバックアップファイルか確認してください。");
+}
+};
+reader.readAsText(f);
+}
+);
+});
+
+// レシート画像
+document.getElementById("receipt").addEventListener("change",e=>{
+const file=e.target.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){
+alert("画像ファイルを選択してください。");
+return;
+}
+ocrImage=file;
+const url=URL.createObjectURL(file);
+const img=document.getElementById("receiptPreview");
+img.src=url;
+img.classList.remove("hidden");
+document.getElementById("ocrStatus").textContent="写真を選択しました。OCRで読み取れます。";
+});
+
+async function loadTesseract(){
+if(window.Tesseract)return window.Tesseract;
+await new Promise((resolve,reject)=>{
+const s=document.createElement("script");
+s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+s.onload=resolve;
+s.onerror=()=>reject(new Error("OCRエンジンを読み込めませんでした。通信環境を確認してください。"));
+document.head.appendChild(s);
+});
+return window.Tesseract;
+}
+
+document.getElementById("runOCR").addEventListener("click",async()=>{
+if(!ocrImage){
+alert("先にレシート写真を選択してください。");
+return;
+}
+
+const status=document.getElementById("ocrStatus");
+const btn=document.getElementById("runOCR");
+btn.disabled=true;
+status.textContent="OCRエンジンを読み込んでいます。初回は時間がかかります。";
+
+let worker=null;
+try{
+const T=await loadTesseract();
+status.textContent="日本語・数字を読み取っています。";
+worker=await T.createWorker("jpn+eng",1,{
+logger:m=>{
+if(m.status)status.textContent=m.status+(m.progress!=null?" "+Math.round(m.progress*100)+"%":"");
+}
+});
+const result=await worker.recognize(ocrImage);
+document.getElementById("ocrText").value=result.data.text||"";
+status.textContent="読み取り完了。文字と金額を確認してください。";
+}catch(err){
+status.textContent="読み取りに失敗しました："+err.message;
+alert("OCRを実行できませんでした。通信環境を確認するか手入力してください。");
+}finally{
+if(worker)await worker.terminate();
+btn.disabled=false;
+}
+});
+
+document.getElementById("applyOCR").addEventListener("click",()=>{
+const text=document.getElementById("ocrText").value;
+if(!text.trim()){
+alert("先にOCRを実行してください。");
+return;
+}
+
+const amounts=[...text.matchAll(/(?:¥|￥)?\s*([0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]{2,7})\s*円?/g)]
+.map(m=>Number(m[1].replace(/[,，]/g,"")))
+.filter(n=>n>0&&n<100000000);
+
+if(amounts.length){
+document.getElementById("amount").value=Math.max(...amounts);
+}
+
+const dateMatch=text.match(/(20\d{2})[年\/.\-]\s*(\d{1,2})[月\/.\-]\s*(\d{1,2})/);
+if(dateMatch){
+const d=new Date(Number(dateMatch[1]),Number(dateMatch[2])-1,Number(dateMatch[3]));
+if(!isNaN(d)){
+document.getElementById("date").value=[
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
+}
+}
+
+if(!amounts.length&&!dateMatch){
+alert("金額や日付を特定できませんでした。手入力してください。");
+return;
+}
+
+alert("読み取り候補を入力欄に反映しました。必ずレシートと照らし合わせてください。");
+showPage("entry");
+});
+
+// 初期設定
 const current=monthNow();
 document.getElementById("homeMonth").value=current;
 document.getElementById("historyMonth").value=current;
 document.getElementById("analysisMonth").value=current;
 document.getElementById("date").value=today();
 document.getElementById("transferDate").value=today();
-fillSelects();clearEntry();renderAll();
+
+fillSelects();
+clearEntry();
+renderAll();
+
 </script>
 </body>
 </html>
